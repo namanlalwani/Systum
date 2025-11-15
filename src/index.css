@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 210 40% 94%;
+    --accent-foreground: 220 15% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* System Call Visualization Colors */
+    --user-mode: 217 91% 60%;
+    --kernel-mode: 25 95% 53%;
+    --data-transfer: 142 76% 36%;
+    --error-state: 0 84% 60%;
+    --blocked-state: 262 83% 58%;
+    
+    /* Code Editor */
+    --editor-bg: 220 13% 18%;
+    --editor-fg: 0 0% 98%;
+    --editor-line: 220 13% 22%;
+    
+    /* Registers & Memory */
+    --register-bg: 217 91% 95%;
+    --register-value: 217 91% 40%;
+    --stack-bg: 142 76% 95%;
+    --stack-value: 142 76% 30%;
+  }
+
+  .dark {
+    --background: 220 15% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 13% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 13% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 13% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 13% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 22%;
+    --input: 220 13% 22%;
+    --ring: 217 91% 60%;
+    
+    /* Dark mode syscall colors */
+    --user-mode: 217 91% 60%;
+    --kernel-mode: 25 95% 53%;
+    --data-transfer: 142 76% 36%;
+    --error-state: 0 84% 60%;
+    --blocked-state: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .code-font {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  }
+  
+  .user-mode-bg {
+    background-color: hsl(var(--user-mode) / 0.1);
+    border-color: hsl(var(--user-mode));
+  }
+  
+  .kernel-mode-bg {
+    background-color: hsl(var(--kernel-mode) / 0.1);
+    border-color: hsl(var(--kernel-mode));
+  }
+  
+  .data-transfer-bg {
+    background-color: hsl(var(--data-transfer) / 0.1);
+    border-color: hsl(var(--data-transfer));
+  }
+  
+  .error-state-bg {
+    background-color: hsl(var(--error-state) / 0.1);
+    border-color: hsl(var(--error-state));
+  }
+}
